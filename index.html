@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Online Book Library</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <h1 class="brand">Online Book Library</h1>
+      <label class="search" for="search">
+        <span class="sr-only">Search books</span>
+        <input id="search" type="search" placeholder="Search by title, author or category" autocomplete="off">
+      </label>
+      <button class="btn primary" id="addBtn" type="button">Add book</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="stats" aria-label="Library summary">
+      <div><strong id="statTotal">0</strong><span>Books</span></div>
+      <div><strong id="statAvail">0</strong><span>Available</span></div>
+      <div><strong id="statBorrowed">0</strong><span>Borrowed</span></div>
+      <div><strong id="statFav">0</strong><span>Favorites</span></div>
+    </section>
+
+    <section class="toolbar" aria-label="Filters">
+      <label>Category
+        <select id="category"></select>
+      </label>
+      <label>Status
+        <select id="status">
+          <option value="all">All books</option>
+          <option value="available">Available</option>
+          <option value="borrowed">Borrowed</option>
+          <option value="favorites">Favorites</option>
+        </select>
+      </label>
+      <label>Sort by
+        <select id="sort">
+          <option value="title">Title (A–Z)</option>
+          <option value="author">Author (A–Z)</option>
+          <option value="year-new">Newest first</option>
+          <option value="year-old">Oldest first</option>
+          <option value="rating">Highest rated</option>
+        </select>
+      </label>
+      <button class="btn" id="resetBtn" type="button">Clear filters</button>
+    </section>
+
+    <p class="result-count" id="resultCount" aria-live="polite"></p>
+    <section class="grid" id="grid" aria-label="Books"></section>
+    <div class="empty" id="empty" hidden>
+      <h2>No books found</h2>
+      <p>Try a different search or clear the filters.</p>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">Online Book Library · Task 17 · SpireX Foundation</div>
+  </footer>
+
+  <!-- Add / edit dialog -->
+  <dialog id="formDialog">
+    <form id="bookForm" novalidate>
+      <h2 id="formTitle">Add book</h2>
+      <input type="hidden" id="bookId">
+      <label>Title
+        <input id="fTitle" required maxlength="80">
+        <small class="err" id="eTitle"></small>
+      </label>
+      <label>Author
+        <input id="fAuthor" required maxlength="60">
+        <small class="err" id="eAuthor"></small>
+      </label>
+      <div class="row">
+        <label>Category
+          <input id="fCategory" list="catList" required maxlength="30">
+          <datalist id="catList"></datalist>
+          <small class="err" id="eCategory"></small>
+        </label>
+        <label>Year
+          <input id="fYear" type="number" min="1000" max="2100" required>
+          <small class="err" id="eYear"></small>
+        </label>
+      </div>
+      <div class="row">
+        <label>Rating (1–5)
+          <input id="fRating" type="number" min="1" max="5" step="0.1" value="4">
+          <small class="err" id="eRating"></small>
+        </label>
+        <label>Pages
+          <input id="fPages" type="number" min="1" max="5000">
+        </label>
+      </div>
+      <label>Description
+        <textarea id="fDesc" rows="3" maxlength="300"></textarea>
+      </label>
+      <div class="actions">
+        <button class="btn" type="button" id="cancelForm">Cancel</button>
+        <button class="btn primary" type="submit">Save book</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Details dialog -->
+  <dialog id="detailDialog">
+    <div id="detailBody"></div>
+    <div class="actions">
+      <button class="btn" type="button" id="closeDetail">Close</button>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
